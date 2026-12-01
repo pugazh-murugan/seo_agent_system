@@ -32,6 +32,8 @@ ui3d.py                3D styling (CSS) and hero component
 .streamlit/config.toml Dark theme
 .env.example           Environment variable template
 requirements.txt
+Dockerfile             Container image (Python 3.12, Streamlit on port 8501)
+docker-compose.yml     One-command run with .env passed at runtime
 ```
 
 ## Setup
@@ -64,6 +66,21 @@ streamlit run app.py
 ```
 
 Open http://localhost:8501, enter a topic, adjust the sidebar settings and click **Generate article**.
+
+## Run with Docker
+
+The image does not contain your `.env`; the keys are passed in at runtime.
+
+```bash
+# Docker Compose (reads .env automatically)
+docker compose up --build
+
+# or plain Docker
+docker build -t seo-agent-system .
+docker run --rm -p 8501:8501 --env-file .env seo-agent-system
+```
+
+Then open http://localhost:8501.
 
 ## Customising
 
