@@ -26,6 +26,7 @@ from agents import (
     SEO,
     build_team,
 )
+from sample_topics import SAMPLE_TOPICS
 from ui3d import inject_3d_styles, render_hero
 
 load_dotenv()
@@ -46,6 +47,11 @@ def run_async(coro):
         return loop.run_until_complete(coro)
     finally:
         loop.close()
+
+
+def set_topic(value: str) -> None:
+    """Button callback: runs before the rerun, so it may set the Topic widget's state."""
+    st.session_state["topic"] = value
 
 
 def new_state() -> dict:
@@ -168,7 +174,15 @@ with st.sidebar:
 inject_3d_styles()
 render_hero()
 
-topic = st.text_input("Topic", placeholder="e.g. sustainable travel in Southeast Asia")
+topic = st.text_input("Topic", placeholder="e.g. sustainable travel in Southeast Asia", key="topic")
+
+with st.expander("💡 Sample topics (click one to use it)"):
+    for g, (group, topics) in enumerate(SAMPLE_TOPICS.items()):
+        st.caption(group)
+        with st.container(horizontal=True):
+            for i, t in enumerate(topics):
+                st.button(t, key=f"sample_{g}_{i}", on_click=set_topic, args=(t,))
+
 generate = st.button("Generate article", type="primary", key="generate")
 
 status_box = st.container()

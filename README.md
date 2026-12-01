@@ -15,6 +15,7 @@ Speaker order is deterministic (no LLM call spent on speaker selection). If the 
 
 ## Features
 
+- Sample topics (trending, evergreen, local, tech, marketing) you can click to fill the topic box
 - Live streaming of every agent's output, including tool calls
 - Sidebar settings for OpenAI API key, model, tone and target word count
 - Final article shown as a rendered preview and as copyable Markdown, with SEO metadata and link suggestions
@@ -29,6 +30,7 @@ app.py                 Streamlit UI and pipeline runner
 agents.py              Agent definitions, team and speaker order
 tools.py               web_search / trending_news tools (Tavily or DuckDuckGo)
 ui3d.py                3D styling (CSS) and hero component
+sample_topics.py       Sample topics shown as one-click suggestions (edit to add your own)
 .streamlit/config.toml Dark theme
 .env.example           Environment variable template
 requirements.txt
@@ -86,6 +88,7 @@ Then open http://localhost:8501.
 
 - **Agent prompts, order and limits:** `agents.py` (`NEXT_SPEAKER`, `MAX_MESSAGES`, system messages)
 - **Models and tones:** `MODELS` and `TONES` in `app.py`
+- **Sample topics:** `SAMPLE_TOPICS` in `sample_topics.py`
 - **3D look:** edit the CSS in `ui3d.py`; colours live in `.streamlit/config.toml`
 - **Search tools:** `tools.py`
 
